@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://oro-digital.es/sitemap.xml

@@ -1,0 +1,43 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de precio por hora para autónomos | Oro Digital</title><meta name="description" content="Calcula cuánto cobrar por hora como autónomo o freelance según tus gastos, impuestos y beneficio objetivo. Gratis y sin registro."><link rel="canonical" href="https://oro-digital.es/herramientas/calculadora-precio/">
+<meta property="og:title" content="Calculadora de precio por hora para autónomos | Oro Digital"><meta property="og:description" content="Calcula cuánto cobrar por hora como autónomo o freelance según tus gastos, impuestos y beneficio objetivo. Gratis y sin registro."><meta property="og:type" content="website"><meta property="og:url" content="https://oro-digital.es/herramientas/calculadora-precio/"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0B0B0D"><link rel="stylesheet" href="../../assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Calculadora de precio por hora","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://oro-digital.es/herramientas/calculadora-precio/","inLanguage":"es"}</script></head><body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header><div class="wrap"><a class="logo" href="../../index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 22l5-12h14l5 12z" fill="#D4A64A"/><path d="M9 10l-1 4h16l-1-4z" fill="#F0C96A"/><rect x="8" y="24" width="16" height="3" rx="1" fill="#916B24"/></svg>Oro Digital</a>
+<nav aria-label="Principal"><a href="../../index.html#herramientas">Herramientas</a><a href="../calculadora-precio/">Precio por hora</a><a href="../calculadora-margen/">Margen</a></nav></div></header>
+<main id="main" class="wrap"><section>
+<h1>Calculadora de precio por hora</h1>
+<p>Averigua cuánto necesitas cobrar por hora facturable para cubrir tus gastos, reservar impuestos y alcanzar tu beneficio objetivo.</p>
+<form class="tool" id="form" novalidate>
+<label>Gastos mensuales del negocio (€)<input id="g" type="number" min="0" step="any" inputmode="decimal"></label>
+<label>Gastos personales a cubrir (€)<input id="p" type="number" min="0" step="any" inputmode="decimal"></label>
+<label>Otros gastos (€)<input id="a" type="number" min="0" step="any" inputmode="decimal"></label>
+<label>Beneficio objetivo al mes (€)<input id="b" type="number" min="0" step="any" inputmode="decimal"></label>
+<label>Impuestos estimados (%)<small>Opcional</small><input id="t" type="number" min="0" max="99" step="any" inputmode="decimal"></label>
+<label>Horas trabajadas al mes<input id="h" type="number" min="0" step="any" inputmode="decimal"></label>
+<label>Horas facturables al mes<small>Las que realmente cobras</small><input id="f" type="number" min="0" step="any" inputmode="decimal"></label>
+</form>
+<p class="err" id="err" role="alert"></p>
+<div class="res" id="res" hidden aria-live="polite"><dl id="out"></dl><button class="btn" id="copy" type="button" onclick="copySummary()">Copiar resumen</button></div>
+<!-- Espacio reservado para AdSense: pega aquí el código oficial cuando esté aprobado -->
+<div class="ad" id="ad-inferior" aria-hidden="true"></div>
+<h2>Cómo se calcula</h2>
+<p>Sumamos tus gastos y el beneficio que buscas. Si indicas impuestos, aumentamos esa cifra para reservarlos. El resultado se divide entre las horas facturables, no entre todas las trabajadas, porque el tiempo en gestión o formación no se cobra.</p>
+<p class="note">Es una estimación orientativa y no sustituye el asesoramiento fiscal o contable.</p>
+<p><a href="../calculadora-margen/">¿Vendes productos? Calcula tu margen</a></p>
+</section></main>
+<script src="../../assets/js/calc.js"></script>
+<script>
+function calc(){const G=v('g'),P=v('p'),A=v('a'),B=v('b'),T=v('t'),H=v('h'),F=v('f');
+if([G,P,A,B,T,H,F].some(x=>x<0))return fail('Los importes no pueden ser negativos.');
+if(!G&&!P&&!A&&!B&&!H&&!F)return fail('');
+if(F<=0)return fail('Indica las horas facturables al mes.');
+if(F>H)return fail('Las horas facturables no pueden superar las horas trabajadas.');
+if(T>=100)return fail('Los impuestos deben ser inferiores al 100 %.');
+fail('');const cost=G+P+A,need=(cost+B)/(1-T/100),hour=need/F,ch=cost/F;
+show([['Precio mínimo por hora',eur(hour)],['Coste por hora facturable',eur(ch)],['Ingresos mensuales necesarios',eur(need)],['Reserva para impuestos',eur(need-cost-B)],['Beneficio objetivo',eur(B)],['Diferencia precio − coste',eur(hour-ch)]],
+'Oro Digital · Precio por hora\nPrecio mínimo: '+eur(hour)+'/h\nCoste por hora facturable: '+eur(ch)+'\nIngresos mensuales necesarios: '+eur(need));}
+$('form').addEventListener('input',calc);
+</script>
+<footer><div class="wrap"><span>© <span class="yr"></span> Oro Digital</span><span><a href="../../index.html">Inicio</a> · <a href="../calculadora-precio/">Precio por hora</a> · <a href="../calculadora-margen/">Margen</a></span><span><a href="../../aviso-legal/">Aviso legal</a> · <a href="../../privacidad/">Privacidad</a> · <a href="../../cookies/">Cookies</a></span></div></footer></body></html>

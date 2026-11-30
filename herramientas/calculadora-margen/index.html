@@ -1,0 +1,42 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de margen y markup | Oro Digital</title><meta name="description" content="Calcula beneficio, margen, markup y punto de equilibrio de un producto o servicio con precio, costes, comisiones y descuentos. Gratis."><link rel="canonical" href="https://oro-digital.es/herramientas/calculadora-margen/">
+<meta property="og:title" content="Calculadora de margen y markup | Oro Digital"><meta property="og:description" content="Calcula beneficio, margen, markup y punto de equilibrio de un producto o servicio con precio, costes, comisiones y descuentos. Gratis."><meta property="og:type" content="website"><meta property="og:url" content="https://oro-digital.es/herramientas/calculadora-margen/"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0B0B0D"><link rel="stylesheet" href="../../assets/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Calculadora de margen","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://oro-digital.es/herramientas/calculadora-margen/","inLanguage":"es"}</script></head><body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header><div class="wrap"><a class="logo" href="../../index.html"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 22l5-12h14l5 12z" fill="#D4A64A"/><path d="M9 10l-1 4h16l-1-4z" fill="#F0C96A"/><rect x="8" y="24" width="16" height="3" rx="1" fill="#916B24"/></svg>Oro Digital</a>
+<nav aria-label="Principal"><a href="../../index.html#herramientas">Herramientas</a><a href="../calculadora-precio/">Precio por hora</a><a href="../calculadora-margen/">Margen</a></nav></div></header>
+<main id="main" class="wrap"><section>
+<h1>Calculadora de margen y markup</h1>
+<p>Introduce el precio de venta sin impuestos y tus costes para ver cuánto ganas realmente por unidad.</p>
+<form class="tool" id="form" novalidate>
+<label>Precio de venta por unidad (€)<input id="pv" type="number" min="0" step="any" inputmode="decimal"></label>
+<label>Coste por unidad (€)<input id="c" type="number" min="0" step="any" inputmode="decimal"></label>
+<label>Otros gastos por unidad (€)<input id="e" type="number" min="0" step="any" inputmode="decimal"></label>
+<label>Envío por unidad (€)<input id="s" type="number" min="0" step="any" inputmode="decimal"></label>
+<label>Comisión sobre la venta (%)<input id="k" type="number" min="0" max="99" step="any" inputmode="decimal"></label>
+<label>Descuento (%)<input id="d" type="number" min="0" max="100" step="any" inputmode="decimal"></label>
+<label>Unidades vendidas<input id="u" type="number" min="0" step="1" inputmode="numeric"></label>
+<label>Costes fijos (€)<small>Para el punto de equilibrio</small><input id="x" type="number" min="0" step="any" inputmode="decimal"></label>
+</form>
+<p class="err" id="err" role="alert"></p>
+<div class="res" id="res" hidden aria-live="polite"><dl id="out"></dl><button class="btn" id="copy" type="button" onclick="copySummary()">Copiar resumen</button></div>
+<!-- Espacio reservado para AdSense: pega aquí el código oficial cuando esté aprobado -->
+<div class="ad" id="ad-inferior" aria-hidden="true"></div>
+<h2>Margen y markup no son lo mismo</h2>
+<p>El margen es el beneficio dividido entre el precio de venta. El markup es el beneficio dividido entre el coste. Con un coste de 60 € y un precio de 100 €, ganas 40 €: el margen es del 40 % y el markup del 66,7 %.</p>
+<p class="note">Los impuestos indirectos (IVA) no se incluyen: introduce el precio sin IVA para no mezclarlos con el beneficio. Es una estimación orientativa.</p>
+<p><a href="../calculadora-precio/">¿Ofreces servicios? Calcula tu precio por hora</a></p>
+</section></main>
+<script src="../../assets/js/calc.js"></script>
+<script>
+function calc(){const P=v('pv'),C=v('c'),E=v('e'),S=v('s'),K=v('k'),D=v('d'),U=v('u'),X=v('x');
+if([P,C,E,S,K,D,U,X].some(n=>n<0))return fail('Los importes no pueden ser negativos.');
+if(!P)return fail('');
+if(K>=100||D>100)return fail('Comisión y descuento deben estar entre 0 y 100 %.');
+fail('');const net=P*(1-D/100),cost=C+E+S+net*K/100,pu=net-cost,tot=pu*U-X,m=net>0?pu/net*100:0,mk=cost>0?pu/cost*100:0,be=pu>0?Math.ceil(X/pu):null;
+show([['Precio neto tras descuento',eur(net)],['Coste total por unidad',eur(cost)],['Beneficio por unidad',eur(pu)],['Beneficio total (tras costes fijos)',eur(tot)],['Margen',pct(m)],['Markup',pct(mk)],['Punto de equilibrio',be===null?'No alcanzable':be+' uds.']],
+'Oro Digital · Margen\nBeneficio por unidad: '+eur(pu)+'\nMargen: '+pct(m)+'\nMarkup: '+pct(mk),[0,0,pu<0?'neg':'pos',tot<0?'neg':'pos']);}
+$('form').addEventListener('input',calc);
+</script>
+<footer><div class="wrap"><span>© <span class="yr"></span> Oro Digital</span><span><a href="../../index.html">Inicio</a> · <a href="../calculadora-precio/">Precio por hora</a> · <a href="../calculadora-margen/">Margen</a></span><span><a href="../../aviso-legal/">Aviso legal</a> · <a href="../../privacidad/">Privacidad</a> · <a href="../../cookies/">Cookies</a></span></div></footer></body></html>
